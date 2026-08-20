@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>商详 HTML 多语言 Excel 生成器</title>
+  <style>
+    :root { --bg:#f6f7fb; --card:#fff; --text:#172033; --muted:#667085; --line:#d9dee8; --brand:#2563eb; --brand2:#1748b5; --ok:#15803d; --warn:#a16207; }
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",Arial,sans-serif}
+    header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+    .wrap{max-width:1260px;margin:0 auto;padding:18px 22px}.top{display:flex;gap:16px;align-items:center;justify-content:space-between}.title{font-size:22px;font-weight:750}.sub{color:var(--muted);font-size:13px;margin-top:2px}
+    .grid{display:grid;grid-template-columns:430px 1fr;gap:18px;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(16,24,40,.05);padding:16px}.card h2{font-size:16px;margin:0 0 12px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{grid-column:1/-1}
+    label{display:block;font-weight:650;margin:10px 0 5px} input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font:inherit;background:#fff;color:var(--text)} select{appearance:none;-webkit-appearance:none;padding-right:38px;background-image:linear-gradient(45deg,transparent 50%,#667085 50%),linear-gradient(135deg,#667085 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat;box-shadow:0 1px 2px rgba(16,24,40,.04)} select:focus,input:focus,textarea:focus{outline:none;border-color:#93b4ff;box-shadow:0 0 0 3px rgba(37,99,235,.12)} textarea{min-height:90px;resize:vertical}.mono{font-family:Consolas,"SFMono-Regular",monospace;font-size:12px}.hint{color:var(--muted);font-size:12px}.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}button{border:0;border-radius:10px;padding:9px 12px;font-weight:700;cursor:pointer;background:#e8eefc;color:#173b88}button.primary{background:var(--brand);color:#fff}button.primary:hover{background:var(--brand2)}button.ghost{background:#f1f3f7;color:#344054}button.danger{background:#fee2e2;color:#991b1b}button.ok{background:#dcfce7;color:#166534}.pill{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:#eef2ff;color:#3730a3;font-size:12px;font-weight:700;margin-left:6px}
+    .sections{display:grid;gap:10px}.section{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfcff}.section-head{display:flex;gap:8px;align-items:center;margin-bottom:8px}.section-head input{font-weight:700}.section textarea{min-height:76px}.small{font-size:12px;color:var(--muted)}
+    .preview{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;min-height:420px;overflow:auto}.preview table{border-collapse:collapse}.preview th,.preview td{border:1px solid #d9dee8;padding:6px 10px}.preview th{font-weight:700}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;cursor:pointer}.tab.active{background:#1d4ed8;color:#fff;border-color:#1d4ed8}.status{margin-top:10px;padding:9px 10px;border-radius:10px;background:#f8fafc;color:#475467;white-space:pre-wrap}.status.ok{background:#ecfdf3;color:var(--ok)}.status.warn{background:#fffbeb;color:var(--warn)}
+    details{border:1px dashed var(--line);border-radius:12px;padding:10px;margin-top:12px}summary{cursor:pointer;font-weight:700}.langbox{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px;background:#fcfcfd}.langbox h3{margin:0 0 8px;font-size:14px}.table-editor{display:grid;gap:8px}.attr-row{display:grid;grid-template-columns:1fr 1.6fr auto;gap:8px}.attr-row button{padding:8px 10px}.footer-note{font-size:12px;color:var(--muted);margin-top:12px}.preset-list{display:grid;gap:8px;margin-top:10px}.preset-item{display:grid;grid-template-columns:auto 1fr;gap:9px;align-items:start;border:1px solid var(--line);border-radius:12px;background:#fbfcff;padding:10px}.preset-item input{width:auto;margin-top:3px}.preset-title{font-weight:700}.preset-content{font-size:12px;color:var(--muted);margin-top:3px}
+    @media(max-width:960px){.grid{grid-template-columns:1fr}.top{display:block}.row{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header><div class="wrap top"><div><div class="title">商详 HTML 多语言 Excel 生成器</div><div class="sub">文字 → 商详 HTML → 按站点输出 Excel：A列 EAN，B列语言，C列 Product description</div></div><div class="btns"><button class="ghost" id="loadDemo">载入示例</button><button class="ok" id="exportXlsTop">导出 Excel</button></div></div></header>
+<main class="wrap grid">
+  <section class="card">
+    <h2>1. 基础设置</h2>
+    <div class="row">
+      <div><label>EAN</label><input id="sku" placeholder="例如 6975069300000" /></div>
+      <div><label>输入语言</label><select id="inputLanguage"><option value="Chinese">Chinese</option><option value="English">English</option></select></div>
+      <div class="full"><label>模板</label><select id="templateSelect"></select></div>
+    </div>
+    <div class="btns"><button id="saveTemplate">保存当前模板</button><button id="applyTemplate">使用所选模板</button><button class="danger" id="deleteTemplate">删除所选模板</button></div>
+    <details open><summary>HTML 转换规则</summary><div class="small" style="margin-top:8px">
+      <div>• 小标题：<code>&lt;p&gt;&lt;strong&gt;标题&lt;/strong&gt;&lt;/p&gt;</code></div>
+      <div>• 核心卖点：<code>&lt;ul&gt;&lt;li&gt;&lt;font size="3"&gt;...&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;</code></div>
+      <div>• 普通段落：标题后接 <code>&lt;br/&gt;</code> 与正文，换行保留为 <code>&lt;br/&gt;</code></div>
+      <div>• 产品信息：生成两列表格，表头为「属性 / 描述」</div>
+      <div>• 语言版本：只翻译文字，不改 HTML 标签、顺序和表格结构</div>
+    </div></details>
+
+    <h2 style="margin-top:18px">2. 多语言填写说明</h2>
+    <div class="hint">如需生成多语言版本，请先在本工具导出单语言 Product description，再前往 OPC-Product-Product tool 的 AI translation product description 功能上传文件，即可生成对应站点所需的多语言商详。</div>
+    <div id="status" class="status">等待输入。</div>
+
+    <h2 style="margin-top:18px">预设话术</h2>
+    <label>添加语言</label><select id="presetLanguage"><option value="Chinese">中文</option><option value="English">English</option></select>
+    <div class="preset-list" id="presetList"></div>
+    <div class="btns"><button id="addPresetPhrases">添加所选话术</button></div>
+    <div class="hint">中文和英文话术一一对应，仅展示当前选择的语言；勾选后会作为新的小标题追加到内容编辑，不会覆盖现有内容。</div>
+  </section>
+
+  <section class="card">
+    <h2>3. 内容编辑</h2>
+    <div class="btns"><button id="addSection">新增小标题</button><button id="clearContent" class="ghost">清空内容</button></div>
+    <div class="sections" id="sections"></div>
+    <div class="btns"><button class="primary" id="generateChinese">生成当前语言 HTML</button></div>
+  </section>
+
+  <section class="card full">
+    <h2>4. 单语言结果与预览</h2>
+    <div id="langEditors"></div>
+    <div class="btns"><button class="primary" id="exportXls">导出 Excel</button><button id="copyHtml">复制当前语言 HTML</button><button id="copyTable">复制 Excel 表格</button></div>
+    <div class="preview" id="preview"></div>
+  </section>
+</main>
+<script>
+const defaultSections=[
+  {type:'bullets',title:'产品核心卖点',content:''},
+  {type:'paragraph',title:'详细产品描述',content:''},
+  {type:'paragraph',title:'适用物种',content:''},
+  {type:'paragraph',title:'材料',content:''},
+  {type:'paragraph',title:'净含量',content:''},
+  {type:'paragraph',title:'使用说明',content:'操作指南：\n清洁与保养：'},
+  {type:'paragraph',title:'产品警告',content:'安全警告：'},
+  {type:'table',title:'产品信息',content:'颜色：\n尺寸：\n重量：'},
+  {type:'paragraph',title:'制造商详情',content:'制造商：\n地址：\n网址：'},
+  {type:'paragraph',title:'欧盟负责人',content:'公司名称：\n地址：\n邮箱：'}
+];
+const phrasePresets=[
+  {Chinese:{title:'产地说明',content:'请以实物包装上标注的产地为准，不同批次可能有所不同。'},English:{title:'Country of Origin',content:'Please refer to the country of origin stated on the physical product packaging, as it may vary by batch.'}},
+  {Chinese:{title:'有效期及生产批号',content:'请查看产品包装上的有效期及生产批号。'},English:{title:'Expiry Date & Batch Number',content:'Please check the expiry date and batch number on the product packaging.'}},
+  {Chinese:{title:'成分说明',content:'注：成分列表可能有所不同或发生变更。此处提供的信息可能不准确；请以实物产品包装上的成分为准。'},English:{title:'Ingredient Notice',content:'Note: The ingredient list may vary or change. The information provided here may be inaccurate; please refer to the ingredient list on the physical product packaging.'}},
+  {Chinese:{title:'有效期至',content:'详见包装。'},English:{title:'Best Before End',content:'See packaging for details'}},
+  {Chinese:{title:'储存与保养',content:'有关保质期、批号、储存条件的最新信息，建议使用前查看产品包装上印刷的产品及成分列表。'},English:{title:'Storage & Maintenance',content:'For the latest information about shelf life, batch number, storage condition, it is recommended to review the product and ingredient list printed on the packaging prior to usage'}}
+];
+const titlePairs=[
+  ['产品核心卖点','Product Key Selling Points'],['详细产品描述','Detailed Product Description'],['适用物种','Applicable Species'],['材料','Material'],['净含量','Net Content'],['使用说明','Usage Instructions'],['产品警告','Product Warnings'],['产品信息','Product Information'],['制造商详情','Manufacturer Details'],['欧盟负责人','EU Responsible Person'],['自定义小标题','Custom Section'],
+  ...phrasePresets.map(item=>[item.Chinese.title,item.English.title])
+];
+let state={sections:structuredClone(defaultSections),htmlByLanguage:{},activeLanguage:'Chinese'};
+const $=id=>document.getElementById(id);
+function escapeHtml(text){return String(text||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function normalizeUrl(text){const t=String(text||'').trim(); if(/^https?:\/\//i.test(t)) return t; if(/^www\./i.test(t)) return 'https://'+t; return t;}
+function linkifyLine(line){const safe=escapeHtml(line); const urlMatch=line.match(/(https?:\/\/[^\s]+|www\.[^\s]+)/i); if(!urlMatch) return safe; const raw=urlMatch[0]; const href=normalizeUrl(raw); return safe.replace(escapeHtml(raw),`<a href="${escapeHtml(href)}" target="_blank">${escapeHtml(raw.replace(/^https?:\/\//i,''))}</a>`);}
+function sectionToHtml(section){const title=escapeHtml(section.title.trim()); const content=String(section.content||'').trim(); if(!title && !content) return ''; let html=`<p><strong>${title}</strong>`;
+  if(section.type==='bullets'){
+    const items=content.split(/\n+/).map(x=>x.trim()).filter(Boolean); return `<p><strong>${title}</strong></p><ul>${items.map(x=>`<li><font size="3">${linkifyLine(x)}</font></li>`).join('')}</ul><p><strong><br/></strong></p>`;
+  }
+  if(section.type==='table'){
+    const rows=content.split(/\n+/).map(x=>x.trim()).filter(Boolean).map(line=>{const parts=line.split(/[:：]/); const key=parts.shift()||''; return [key.trim(),parts.join('：').trim()];});
+    return `<p><strong>${title}</strong></p><table><thead><tr><th>属性</th><th>描述</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${escapeHtml(r[0])}</td><td>${linkifyLine(r[1])}</td></tr>`).join('')}</tbody></table><p><strong><br/></strong></p>`;
+  }
+  const body=content.split('\n').map(linkifyLine).join('<br/>'); return `<p><strong>${title}</strong><br/>${body}</p><p><strong><br/></strong></p>`;
+}
+function buildHtml(){return state.sections.map(sectionToHtml).join('').replace(/<p><strong><br\/><\/strong><\/p>$/,'');}
+function renderSections(){const box=$('sections'); box.innerHTML=''; state.sections.forEach((s,i)=>{const div=document.createElement('div'); div.className='section'; const typeHint=s.type==='bullets'?'<div class="hint">卖点列表将按换行自动拆分展示，每一行会在前台呈现为独立的项目符号条目。</div>':''; div.innerHTML=`<div class="section-head"><select data-i="${i}" data-k="type"><option value="paragraph">段落</option><option value="bullets">卖点列表</option><option value="table">属性表格</option></select><input data-i="${i}" data-k="title" value="${escapeHtml(s.title)}" placeholder="小标题"/><button class="ghost" data-act="up" data-i="${i}">↑</button><button class="ghost" data-act="down" data-i="${i}">↓</button><button class="danger" data-act="del" data-i="${i}">删</button></div><textarea data-i="${i}" data-k="content" placeholder="填写内容">${escapeHtml(s.content)}</textarea>${typeHint}`; box.appendChild(div); div.querySelector('select').value=s.type;});
+  box.querySelectorAll('[data-k]').forEach(el=>el.addEventListener('input',e=>{const i=+e.target.dataset.i; const key=e.target.dataset.k; state.sections[i][key]=e.target.value; saveDraft(); if(key==='type') renderSections();}));
+  box.querySelectorAll('[data-act]').forEach(btn=>btn.addEventListener('click',e=>{const i=+e.target.dataset.i; const act=e.target.dataset.act; if(act==='del') state.sections.splice(i,1); if(act==='up'&&i>0) [state.sections[i-1],state.sections[i]]=[state.sections[i],state.sections[i-1]]; if(act==='down'&&i<state.sections.length-1) [state.sections[i+1],state.sections[i]]=[state.sections[i],state.sections[i+1]]; renderSections(); saveDraft();}));}
+function titleForLanguage(title,language){const pair=titlePairs.find(([ch,en])=>title===ch||title===en); if(!pair) return title; return language==='English'?pair[1]:pair[0];}
+function syncSectionTitles(language){state.sections.forEach(section=>{section.title=titleForLanguage(section.title,language);});}
+function renderPhrasePresets(){const language=$('presetLanguage').value; const list=$('presetList'); list.innerHTML=''; phrasePresets.forEach((item,index)=>{const selected=item[language]; const label=document.createElement('label'); label.className='preset-item'; label.innerHTML=`<input type="checkbox" value="${index}"/><span><span class="preset-title">${escapeHtml(selected.title)}</span><span class="preset-content">${escapeHtml(selected.content)}</span></span>`; list.appendChild(label);});}
+function addSelectedPhrases(){const language=$('presetLanguage').value; const checked=[...$('presetList').querySelectorAll('input:checked')]; if(!checked.length){setStatus('请先勾选需要添加的话术。','warn'); return;} checked.forEach(input=>{const item=phrasePresets[Number(input.value)][language]; state.sections.push({type:'paragraph',title:item.title,content:item.content});}); renderSections(); saveDraft(); setStatus(`已添加 ${checked.length} 条${language}预设话术。`,'ok');}
+function ensureLangEditors(){const editors=$('langEditors'); const selector=$('inputLanguage'); editors.innerHTML=''; if(!['Chinese','English'].includes(state.activeLanguage)) state.activeLanguage='Chinese'; selector.value=state.activeLanguage; if(!(state.activeLanguage in state.htmlByLanguage)) state.htmlByLanguage[state.activeLanguage]=''; const box=document.createElement('div'); box.className='langbox'; box.innerHTML=`<h3>${state.activeLanguage}<span class="pill">B列语言值</span></h3><textarea class="mono" data-lang="${state.activeLanguage}" style="min-height:170px">${escapeHtml(state.htmlByLanguage[state.activeLanguage]||'')}</textarea>`; editors.appendChild(box); editors.querySelector('textarea').addEventListener('input',e=>{state.htmlByLanguage[state.activeLanguage]=e.target.value; saveDraft(); updatePreview();}); updatePreview();}
+function updatePreview(){const html=state.htmlByLanguage[state.activeLanguage]||''; $('preview').innerHTML=html||'<span class="hint">暂无预览。请先生成或粘贴当前语言 HTML。</span>';}
+function setStatus(text,cls=''){const el=$('status'); el.className='status '+cls; el.textContent=text;}
+function generateChinese(){const language=$('inputLanguage')?.value||state.activeLanguage||'Chinese'; state.activeLanguage=language; state.htmlByLanguage[language]=buildHtml(); ensureLangEditors(); saveDraft(); setStatus(`已生成 ${language} HTML。`,'ok');}
+function templateData(){return {sections:state.sections};}
+function getTemplates(){try{return JSON.parse(localStorage.getItem('detailHtmlTemplates')||'{}')}catch{return {}}}
+function setTemplates(t){localStorage.setItem('detailHtmlTemplates',JSON.stringify(t)); refreshTemplates();}
+function refreshTemplates(){const t=getTemplates(); const sel=$('templateSelect'); sel.innerHTML=''; Object.keys(t).sort().forEach(name=>{const o=document.createElement('option'); o.value=name; o.textContent=name; sel.appendChild(o);}); if(!sel.children.length){const o=document.createElement('option'); o.value=''; o.textContent='暂无模板'; sel.appendChild(o);}}
+function saveDraft(){localStorage.setItem('detailHtmlDraft',JSON.stringify({state,sku:$('sku').value}));}
+function loadDraft(){try{const d=JSON.parse(localStorage.getItem('detailHtmlDraft')||'{}'); if(d.state) state=d.state; if(d.sku) $('sku').value=d.sku;}catch{}}
+function rowsForExport(){const ean=$('sku').value.trim(); return [[ean,state.activeLanguage,state.htmlByLanguage[state.activeLanguage]||'']];}
+function exportXls(){const rows=[['EAN','Language','Product description'],...rowsForExport()]; const html=`<html><head><meta charset="utf-8"></head><body><table>${rows.map(r=>'<tr>'+r.map(c=>`<td>${String(c||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</td>`).join('')+'</tr>').join('')}</table></body></html>`; const blob=new Blob([html],{type:'application/vnd.ms-excel;charset=utf-8'}); const a=document.createElement('a'); const ean=$('sku').value.trim()||'EAN'; a.href=URL.createObjectURL(blob); a.download=`${ean}_Product_description.xls`; a.click(); URL.revokeObjectURL(a.href); setStatus('已导出 Excel：A列 EAN，B列 Language，C列 Product description。','ok');}
+async function copyText(text){await navigator.clipboard.writeText(text);}
+function loadDemo(){state.sections=structuredClone(defaultSections); state.sections[0].content='三重功效，根源净化：专为智能猫砂盆设计的三重功效配方，能从源头高效中和氨味、分解甲醛、并杀灭大肠杆菌等有害细菌，实现除味、净化、抗菌一体化护理。\n自然梨香，清新怡人：使用后留存自然清新的梨子香气，避免化学香精的刺鼻感，有效改善猫砂盆周边空气质量，提升感官体验。\n智能专用，精准适配：专为PETKIT Pura X与Pura Max自清洁猫砂盆研发，通过设备自动分配系统均匀作用，完美融入清洁流程，不影响设备核心功能。\n浓缩长效，经济高效：采用浓缩配方，每套4瓶共200毫升，可提供长达200多天的持续清新保障，尤其适合多猫家庭，大幅降低日常维护成本。\n安全认证，品质可靠：符合欧盟GPSR标准并通过CE认证，从原料到生产遵循严格安全规范，确保对宠物、人体及环境安全无害。'; state.sections[1].content='PETKIT智能猫砂盆专用异味控制剂是一款深度护理产品，旨在解决智能猫砂盆使用中的深层卫生难题。它不仅通过自然梨香覆盖异味，更凭借其活性成分在设备自动清洁时同步作用，从分子层面分解异味源并抑制细菌滋生。专为指定型号的智能设计确保了便捷与安全，是追求彻底洁净、健康养宠环境的用户的理想进阶之选。'; state.sections[2].content='猫'; state.sections[3].content='专用化学制剂（符合欧盟GPSR及CE安全标准）'; state.sections[4].content='4瓶 x 50毫升'; state.sections[5].content='操作指南：请仅用于PETKIT Pura X或Pura Max猫砂盆。按照设备说明书指引，将一瓶液体完全倒入设备指定的除臭剂添加口。建议单猫家庭每1-2周添加一瓶，多猫家庭可酌情缩短周期。\n清洁与保养：本产品为消耗性护理剂，无需清洁。请勿将其直接倒入猫砂或喷洒在设备其他部位。'; state.sections[6].content='安全警告：\n本品仅适用于PETKIT Pura X及Pura Max型号，错误使用可能导致设备损坏或无效。\n请放置在儿童及宠物无法接触的阴凉干燥处，避免阳光直射或高温。\n使用时避免液体接触皮肤或眼睛，如不慎接触请用大量清水冲洗。\n请勿让宠物直接舔舐或饮用本品。'; state.sections[7].content='颜色：绿色\n单瓶尺寸：3.8L x 3.8W x 10H 厘米\n套装重量：0.26 kg\n兼容设备：PETKIT Pura X, PETKIT Pura Max\n容量与数量：50毫升 x 4瓶\n安全认证：符合欧盟GPSR标准，CE认证'; state.sections[8].content='制造商：佩奇网络科技（上海）有限公司\n地址：中国上海市浦东新区金科路2889弄123号3号楼401室\n网址：www.petkit.com'; state.sections[9].content='公司名称：V2Future B.V.\n地址：Noordhollandstraat 71, 1081 AS, Amsterdam, The Netherlands\n邮箱：info@v2future.com'; $('sku').value='6975069300000'; renderSections(); generateChinese();}
+$('generateChinese').onclick=generateChinese; $('addSection').onclick=()=>{const language=$('inputLanguage').value; state.sections.push({type:'paragraph',title:titleForLanguage('自定义小标题',language),content:''}); renderSections(); saveDraft();}; $('clearContent').onclick=()=>{state.sections.forEach(section=>section.content=''); renderSections(); saveDraft(); setStatus('已清空内容，小标题和结构已保留。','ok');}; $('presetLanguage').onchange=renderPhrasePresets; $('addPresetPhrases').onclick=addSelectedPhrases; $('inputLanguage').onchange=e=>{state.activeLanguage=e.target.value; syncSectionTitles(state.activeLanguage); $('presetLanguage').value=state.activeLanguage; renderSections(); renderPhrasePresets(); ensureLangEditors(); saveDraft();}; $('exportXls').onclick=exportXls; $('exportXlsTop').onclick=exportXls; $('loadDemo').onclick=loadDemo;
+$('saveTemplate').onclick=()=>{const name=prompt('模板名称：'); if(!name) return; const t=getTemplates(); t[name]=templateData(); setTemplates(t); $('templateSelect').value=name; setStatus(`已保存模板：${name}`,'ok');};
+$('applyTemplate').onclick=()=>{const name=$('templateSelect').value; const t=getTemplates(); if(!name||!t[name]) return; state.sections=structuredClone(t[name].sections||defaultSections); syncSectionTitles($('inputLanguage').value); renderSections(); saveDraft(); setStatus(`已使用模板：${name}`,'ok');};
+$('deleteTemplate').onclick=()=>{const name=$('templateSelect').value; if(!name||!confirm(`删除模板「${name}」？`)) return; const t=getTemplates(); delete t[name]; setTemplates(t); setStatus(`已删除模板：${name}`,'warn');};
+$('copyHtml').onclick=async()=>{await copyText(state.htmlByLanguage[state.activeLanguage]||''); setStatus('已复制当前语言 HTML。','ok');};
+$('copyTable').onclick=async()=>{await copyText([['EAN','Language','Product description'],...rowsForExport()].map(r=>r.join('\t')).join('\n')); setStatus('已复制表格，可直接粘贴到 Excel。','ok');};
+loadDraft(); refreshTemplates(); if(!['Chinese','English'].includes(state.activeLanguage)) state.activeLanguage='Chinese'; $('inputLanguage').value=state.activeLanguage; $('presetLanguage').value=state.activeLanguage; syncSectionTitles(state.activeLanguage); renderSections(); renderPhrasePresets(); ensureLangEditors();
+</script>
+</body>
+</html>
+
+
+
